@@ -134,6 +134,10 @@ outright: "package already provided by [extra]"), and that the AUR does not
 already carry an equivalent package — a `-bin` next to a maintained
 source package is fine, a second copy of the same thing is not.
 
+If the AUR once had the name and deleted it, a push fails with "was deleted".
+Run *Actions → Restore AUR packages* with the name first: it restores the
+package base and makes it ours (`vilauncher-bin`).
+
 Then create a directory named after the AUR package containing:
 
 - **`PKGBUILD`** — sources upstream's release URLs directly. `pkgver`,

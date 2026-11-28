@@ -1,0 +1,60 @@
+name: Restore AUR packages
+run-name: Restore ${{ inputs.packages }}
+
+# A name the AUR once had and deleted cannot be pushed to ("was deleted").
+# `restore` brings the package base back with us as its maintainer; if the AUR
+# leaves it orphaned instead, `adopt` takes it over.
+
+on:
+  workflow_dispatch:
+    inputs:
+      packages:
+        description: 'AUR package names to restore, comma-separated'
+        type: string
+        required: true
+
+# not while an update run talks to the AUR
+concurrency:
+  group: aur-update
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Restore ${{ inputs.packages }}
+        env:
+          AUR_SSH_PRIVATE_KEY: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
+          PACKAGES: ${{ inputs.packages }}
+        run: |
+          sshdir="$(mktemp -d)"
+          printf '%s\n' "$AUR_SSH_PRIVATE_KEY" > "$sshdir/key"
+          chmod 600 "$sshdir/key"
+          # pinned host key, see https://aur.archlinux.org
+          echo 'aur.archlinux.org ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEuBKrPzbawxA/k2g6NcyV5jmqwJ2s+zpgZGZ7tpLIcN' \
+            > "$sshdir/known_hosts"
+          aur() {
+            ssh -i "$sshdir/key" -o UserKnownHostsFile="$sshdir/known_hosts" \
+              -o IdentitiesOnly=yes aur@aur.archlinux.org "$@"
+          }
+          # list-repos puts a space or a * before each name
+          ours() { aur list-repos | cut -c2- | grep -qxF "$1"; }
+
+          failed=0
+          for p in $(tr ',' ' ' <<< "$PACKAGES"); do
+            if ours "$p"; then
+              echo "$p: already ours"
+              continue
+            fi
+            aur restore "$p" || true
+            ours "$p" || aur adopt "$p" || true
+            if ours "$p"; then
+              echo "$p: restored, now ours"
+            else
+              echo "::error::$p: could not restore or adopt it"
+              failed=1
+            fi
+          done
+          exit "$failed"
