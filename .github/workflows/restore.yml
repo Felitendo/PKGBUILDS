@@ -2,8 +2,9 @@ name: Restore AUR packages
 run-name: Restore ${{ inputs.packages }}
 
 # A name the AUR once had and deleted cannot be pushed to ("was deleted").
-# `restore` brings the package base back with us as its maintainer; if the AUR
-# leaves it orphaned instead, `adopt` takes it over.
+# `restore` brings the package base back as an orphan, and `adopt` files an
+# adoption request for it. A Package Maintainer has to grant that request
+# before we can push.
 
 on:
   workflow_dispatch:
@@ -49,9 +50,12 @@ jobs:
               continue
             fi
             aur restore "$p" || true
-            ours "$p" || aur adopt "$p" || true
+            adopt="$(aur adopt "$p" 2>&1)" || true
+            printf '%s\n' "$adopt"
             if ours "$p"; then
               echo "$p: restored, now ours"
+            elif grep -qi 'adoption request' <<< "$adopt"; then
+              echo "::warning::$p: adoption requested, a Package Maintainer must grant it"
             else
               echo "::error::$p: could not restore or adopt it"
               failed=1

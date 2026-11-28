@@ -8,11 +8,15 @@
 UPSTREAM_REPO="dazacode/vilauncher"
 
 # The AUR once had an unrelated vilauncher-bin (a Minecraft launcher) and
-# deleted it, so a push fails with "was deleted" until the name is restored:
-# `ssh aur@aur.archlinux.org restore vilauncher-bin`, then adopt it. Flip this
-# to true after that; until then the PKGBUILD is still kept current and
-# test-built here.
+# deleted it. The restore workflow brought it back as an orphan and requested
+# its adoption. Until a Package Maintainer grants that, a push fails, so this
+# goes live by itself once the AUR lists us as the maintainer. Until then the
+# PKGBUILD is still kept current and test-built here.
 AUR_PUBLISH=false
+if [[ "$(curl -fsS 'https://aur.archlinux.org/rpc/v5/info?arg[]=vilauncher-bin' \
+         | jq -r '.results[0].Maintainer // empty' 2>/dev/null)" == Felitendo ]]; then
+  AUR_PUBLISH=true
+fi
 
 latest_version() {
   gh api "repos/$UPSTREAM_REPO/releases/latest" --jq '.tag_name' | sed 's/^v//'

@@ -136,7 +136,8 @@ source package is fine, a second copy of the same thing is not.
 
 If the AUR once had the name and deleted it, a push fails with "was deleted".
 Run *Actions → Restore AUR packages* with the name first: it restores the
-package base and makes it ours (`vilauncher-bin`).
+package base and requests its adoption. Pushes work once a Package Maintainer
+grants that, so keep `AUR_PUBLISH` off until then (`vilauncher-bin`).
 
 Then create a directory named after the AUR package containing:
 
