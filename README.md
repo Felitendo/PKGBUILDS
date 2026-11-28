@@ -109,6 +109,8 @@ the workflow moves it to its place.
 | `waypointer` | 0 | [Felitendo/waypointer](https://github.com/Felitendo/waypointer): a tiny hand on a stick that points at things on your screen, the Linux version of TinyHand (Rust, Wayland) | *built from source* | [waypointer](https://aur.archlinux.org/packages/waypointer) |
 | `wiiudownloader-bin` | 0 | [Xpl0itU/WiiUDownloader](https://github.com/Xpl0itU/WiiUDownloader) — Wii U title downloader (Go + GTK4) | AppImage | [wiiudownloader-bin](https://aur.archlinux.org/packages/wiiudownloader-bin) |
 | `moondeckbuddy-bin` |  | [MoonDeckTeam/moondeck-buddy](https://github.com/MoonDeckTeam/moondeck-buddy) — prebuilt release of `moondeckbuddy` | AppImage | *not published yet* |
+| `vilauncher` |  | [dazacode/vilauncher](https://github.com/dazacode/vilauncher): VILauncher, a launcher that installs, updates and starts community game projects built on VIctory, with your own game files (Rust, Tauri) | *built from source* | [vilauncher](https://aur.archlinux.org/packages/vilauncher) |
+| `vilauncher-bin` |  | [dazacode/vilauncher](https://github.com/dazacode/vilauncher): prebuilt release of `vilauncher` | `.deb` | *not published yet* |
 
 ## Setup (one-time)
 
