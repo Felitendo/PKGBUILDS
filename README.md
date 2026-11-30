@@ -103,6 +103,7 @@ the workflow moves it to its place.
 | `untix-git` | 0 | [ostfriese4/untix](https://codeberg.org/ostfriese4/untix): `main` branch of `untix` | *built from source* | [untix-git](https://aur.archlinux.org/packages/untix-git) |
 | `vacuumtube-bin` | 0 | [shy1132/VacuumTube](https://github.com/shy1132/VacuumTube) — YouTube Leanback (TV UI) with built-in adblocker | `.deb` | [vacuumtube-bin](https://aur.archlinux.org/packages/vacuumtube-bin) |
 | `vilauncher` | 0 | [dazacode/vilauncher](https://github.com/dazacode/vilauncher): VILauncher, a launcher that installs, updates and starts community game projects built on VIctory, with your own game files (Rust, Tauri) | *built from source* | [vilauncher](https://aur.archlinux.org/packages/vilauncher) |
+| `vilauncher-bin` | 0 | [dazacode/vilauncher](https://github.com/dazacode/vilauncher): prebuilt release of `vilauncher` | `.deb` | *not published yet* |
 | `voicenux` | 0 | [voicenux/voicenux](https://github.com/voicenux/voicenux): real-time voice changer and soundboard for PipeWire (Rust, GTK4 + libadwaita) | *built from source* | [voicenux](https://aur.archlinux.org/packages/voicenux) |
 | `voicenux-bin` | 0 | [voicenux/voicenux](https://github.com/voicenux/voicenux): prebuilt release of `voicenux` | Arch tarball | [voicenux-bin](https://aur.archlinux.org/packages/voicenux-bin) |
 | `voicenux-git` | 0 | [voicenux/voicenux](https://github.com/voicenux/voicenux): `main` branch of `voicenux` | *built from source* | [voicenux-git](https://aur.archlinux.org/packages/voicenux-git) |
@@ -110,7 +111,6 @@ the workflow moves it to its place.
 | `waypointer` | 0 | [Felitendo/waypointer](https://github.com/Felitendo/waypointer): a tiny hand on a stick that points at things on your screen, the Linux version of TinyHand (Rust, Wayland) | *built from source* | [waypointer](https://aur.archlinux.org/packages/waypointer) |
 | `wiiudownloader-bin` | 0 | [Xpl0itU/WiiUDownloader](https://github.com/Xpl0itU/WiiUDownloader) — Wii U title downloader (Go + GTK4) | AppImage | [wiiudownloader-bin](https://aur.archlinux.org/packages/wiiudownloader-bin) |
 | `moondeckbuddy-bin` |  | [MoonDeckTeam/moondeck-buddy](https://github.com/MoonDeckTeam/moondeck-buddy) — prebuilt release of `moondeckbuddy` | AppImage | *not published yet* |
-| `vilauncher-bin` |  | [dazacode/vilauncher](https://github.com/dazacode/vilauncher): prebuilt release of `vilauncher` | `.deb` | *not published yet* |
 
 ## Setup (one-time)
 
