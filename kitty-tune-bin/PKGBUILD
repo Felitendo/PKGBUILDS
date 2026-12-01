@@ -9,12 +9,14 @@ pkgdesc="SoundCloud and YouTube music player (upstream binary)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/alan7383/KittyTuneDesktop"
 license=('MIT')
-# jpackage bundles Java and FFmpeg. These are the system libraries declared
-# by both upstream .debs, plus GTK for the bundled JRE's desktop integration.
-depends=('alsa-lib' 'brotli' 'bzip2' 'expat' 'fontconfig' 'freetype2'
-         'gcc-libs' 'glibc' 'gtk3' 'hicolor-icon-theme' 'libbsd' 'libglvnd'
-         'libmd' 'libpng' 'libx11' 'libxau' 'libxcb' 'libxdmcp' 'libxext'
-         'libxi' 'libxrender' 'libxtst' 'xdg-utils' 'zlib')
+# Up to 1.x the .debs hold a Java app (jpackage bundles Java and FFmpeg).
+# From 2.0 they hold a native executable with FFmpeg beside it. This list
+# covers the system libraries of both.
+depends=('alsa-lib' 'brotli' 'bzip2' 'cairo' 'dbus' 'expat' 'fontconfig'
+         'freetype2' 'gcc-libs' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3'
+         'hicolor-icon-theme' 'libbsd' 'libglvnd' 'libmd' 'libpng' 'libx11'
+         'libxau' 'libxcb' 'libxdmcp' 'libxext' 'libxi' 'libxrender' 'libxtst'
+         'pango' 'systemd-libs' 'xdg-utils' 'zlib')
 provides=("kitty-tune=${pkgver}")
 conflicts=('kitty-tune')
 options=('!strip' '!debug')
@@ -28,30 +30,48 @@ sha256sums_x86_64=('17134c24a5aeb68a345a042522b28588ce85a93d3970671dffd1ab533abb
 sha256sums_aarch64=('bec92345a76178914ed301d794382c676c61ca469f29ef058e8ad800f309e11f')
 
 package() {
-  bsdtar -xOf "$srcdir/${pkgname}-${pkgver}-${CARCH}.deb" 'data.tar.*' \
-    | bsdtar -xpf - -C "$pkgdir" ./opt
+  local deb="$srcdir/${pkgname}-${pkgver}-${CARCH}.deb"
+  bsdtar -xOf "$deb" 'data.tar.*' | bsdtar -xpf - -C "$pkgdir" ./opt
 
   install -d "$pkgdir/usr/bin"
-  ln -s /opt/kitty-tune/bin/KittyTune "$pkgdir/usr/bin/kitty-tune"
-
-  # The .deb registers this through postinst, which pacman never executes.
-  install -Dm644 "$pkgdir/opt/kitty-tune/lib/kitty-tune-KittyTune.desktop" \
-    "$pkgdir/usr/share/applications/kitty-tune.desktop"
+  if [[ -x "$pkgdir/opt/KittyTune/KittyTune" ]]; then
+    # 2.0 and later: a native executable in /opt/KittyTune. The .deb links
+    # it into /usr/bin and ships its menu entry and icons under /usr/share.
+    local share="$srcdir/share-${CARCH}"
+    rm -rf "$share"
+    mkdir -p "$share"
+    bsdtar -xOf "$deb" 'data.tar.*' | bsdtar -xpf - -C "$share" ./usr/share
+    ln -s /opt/KittyTune/KittyTune "$pkgdir/usr/bin/kitty-tune"
+    install -Dm644 "$share/usr/share/applications/KittyTune.desktop" \
+      "$pkgdir/usr/share/applications/kitty-tune.desktop"
+    local icon size
+    for icon in "$share"/usr/share/icons/hicolor/*/apps/KittyTune.png; do
+      size=$(basename "$(dirname "$(dirname "$icon")")")
+      install -Dm644 "$icon" "$pkgdir/usr/share/icons/hicolor/$size/apps/kittytune.png"
+    done
+  else
+    # 1.x: a Java app in /opt/kitty-tune. The .deb registers its menu entry
+    # through postinst, which pacman never executes.
+    ln -s /opt/kitty-tune/bin/KittyTune "$pkgdir/usr/bin/kitty-tune"
+    install -Dm644 "$pkgdir/opt/kitty-tune/lib/kitty-tune-KittyTune.desktop" \
+      "$pkgdir/usr/share/applications/kitty-tune.desktop"
+    install -Dm644 "$pkgdir/opt/kitty-tune/lib/KittyTune.png" \
+      "$pkgdir/usr/share/icons/hicolor/512x512/apps/kittytune.png"
+    install -Dm644 "$pkgdir/opt/kitty-tune/share/doc/copyright" \
+      "$pkgdir/usr/share/licenses/$pkgname/copyright"
+  fi
   sed -i \
-    -e 's|^Exec=.*|Exec=kitty-tune|' \
+    -e 's|^Exec=.*|Exec=kitty-tune %U|' \
     -e 's|^Icon=.*|Icon=kittytune|' \
     -e 's|^Categories=.*|Categories=AudioVideo;Audio;Player;|' \
     -e '/^MimeType=$/d' \
     "$pkgdir/usr/share/applications/kitty-tune.desktop"
-  install -Dm644 "$pkgdir/opt/kitty-tune/lib/KittyTune.png" \
-    "$pkgdir/usr/share/icons/hicolor/512x512/apps/kittytune.png"
 
   install -Dm644 "$srcdir/${pkgname}-${pkgver}-README.md" \
     "$pkgdir/usr/share/licenses/$pkgname/README.md"
-  install -Dm644 "$pkgdir/opt/kitty-tune/share/doc/copyright" \
-    "$pkgdir/usr/share/licenses/$pkgname/copyright"
 
   # The in-app updater installs upstream's differently named kitty-tune
   # package. The conflict above prevents an unattended replacement; use an
-  # AUR helper to update kitty-tune-bin instead.
+  # AUR helper to update kitty-tune-bin instead. Upstream's app detects a
+  # kitty-tune-bin install and points to the AUR helper.
 }

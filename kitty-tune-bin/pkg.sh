@@ -1,10 +1,15 @@
 # kitty-tune-bin - KittyTune Desktop, a Kotlin/Compose music player.
-# Repackage upstream's .debs for x86_64 and aarch64, including their JRE.
+# Repackage upstream's .debs for x86_64 and aarch64: a Java app up to 1.x,
+# a native executable from 2.0.
 
 UPSTREAM_REPO="alan7383/KittyTuneDesktop"
 
+# Not releases/latest: upstream keeps that flag on the last 1.x release,
+# which moves old installs over to 2.x. Take the highest stable version.
 latest_version() {
-  gh api "repos/$UPSTREAM_REPO/releases/latest" --jq '.tag_name' | sed 's/^v//'
+  gh api "repos/$UPSTREAM_REPO/releases?per_page=30" \
+    --jq '.[] | select(.draft == false and .prerelease == false) | .tag_name' \
+    | sed 's/^v//' | grep -E '^[0-9]+(\.[0-9]+)*$' | sort -V | tail -n 1
 }
 
 # refresh_checksums <version> <pkgbuild-path>
