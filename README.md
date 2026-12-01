@@ -111,6 +111,8 @@ the workflow moves it to its place.
 | `waypointer` | 0 | [Felitendo/waypointer](https://github.com/Felitendo/waypointer): a tiny hand on a stick that points at things on your screen, the Linux version of TinyHand (Rust, Wayland) | *built from source* | [waypointer](https://aur.archlinux.org/packages/waypointer) |
 | `wiiudownloader-bin` | 0 | [Xpl0itU/WiiUDownloader](https://github.com/Xpl0itU/WiiUDownloader) — Wii U title downloader (Go + GTK4) | AppImage | [wiiudownloader-bin](https://aur.archlinux.org/packages/wiiudownloader-bin) |
 | `moondeckbuddy-bin` |  | [MoonDeckTeam/moondeck-buddy](https://github.com/MoonDeckTeam/moondeck-buddy) — prebuilt release of `moondeckbuddy` | AppImage | *not published yet* |
+| `savesync-desktop` |  | [savesync-app/savesync-desktop](https://github.com/savesync-app/savesync-desktop): the SaveSync app for PCs and handhelds, cloud saves with a history on your own server, and the Decky plugin for Game Mode (Rust, Rune) | *built from source* | *not published yet* |
+| `savesync-desktop-bin` |  | [savesync-app/savesync-desktop](https://github.com/savesync-app/savesync-desktop): prebuilt release of `savesync-desktop` | tarball | *not published yet* |
 
 ## Setup (one-time)
 
