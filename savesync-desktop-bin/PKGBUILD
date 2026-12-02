@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=savesync-desktop-bin
-pkgver=0.0.0
+pkgver=0.1.0
 pkgrel=1
 pkgdesc="Cloud saves for Steam, Switch emulators, recomps and repacks, with a history on your own SaveSync server (upstream binary)"
 arch=('x86_64')
@@ -23,7 +23,7 @@ options=('!debug')
 _tarball="SaveSync-linux-x64.tar.gz"
 source=("savesync-desktop-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_tarball}")
 noextract=("savesync-desktop-${pkgver}-x86_64.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('ea85adf4f3c64ba1dbe420a7424d38ced6ba9f67a5277e4923ef364d7ff375c8')
 
 package() {
   # extracted here and not by makepkg, so the files keep the root owner
