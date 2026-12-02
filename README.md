@@ -95,6 +95,8 @@ the workflow moves it to its place.
 | `pittore-studio-git` | 0 | [Event-Horizon-desktop-environment/pittore-studio](https://github.com/Event-Horizon-desktop-environment/pittore-studio): `main` branch of `pittore-studio` | *built from source* | [pittore-studio-git](https://aur.archlinux.org/packages/pittore-studio-git) |
 | `plezy-bin` | 0 | [edde746/plezy](https://github.com/edde746/plezy) — Plex, Jellyfin and Emby client (Flutter); the source package [lives in `extra`](https://archlinux.org/packages/extra/x86_64/plezy/) | `.deb` | [plezy-bin](https://aur.archlinux.org/packages/plezy-bin) |
 | `retoswap-bin` | 0 | [retoaccess1/haveno-reto](https://github.com/retoaccess1/haveno-reto): RetoSwap, the unofficial Reto network fork of the Haveno P2P exchange for Monero (Java/JavaFX). The source package on the AUR is `retoswap` | `.deb` | [retoswap-bin](https://aur.archlinux.org/packages/retoswap-bin) |
+| `savesync-desktop` | 0 | [savesync-app/savesync-desktop](https://github.com/savesync-app/savesync-desktop): the SaveSync app for PCs and handhelds, cloud saves with a history on your own server, and the Decky plugin for Game Mode (Rust, Rune) | *built from source* | *not published yet* |
+| `savesync-desktop-bin` | 0 | [savesync-app/savesync-desktop](https://github.com/savesync-app/savesync-desktop): prebuilt release of `savesync-desktop` | tarball | *not published yet* |
 | `schist` | 0 | [Infrawrench/schist](https://github.com/Infrawrench/schist): layered image editor with PSD and Affinity support (Rust/gpui, alpha) | *built from source* | [schist](https://aur.archlinux.org/packages/schist) |
 | `schist-bin` | 0 | [Infrawrench/schist](https://github.com/Infrawrench/schist): prebuilt release of `schist` | `.pkg.tar.zst` | [schist-bin](https://aur.archlinux.org/packages/schist-bin) |
 | `skykeep` | 0 | [YashwanthKamireddi/Skykeep](https://github.com/YashwanthKamireddi/Skykeep): native iCloud apps for Notes, Reminders, Calendar, Contacts, Drive and Photos, offline and in sync with your iPhone (Rust, Tauri) | *built from source* | [skykeep](https://aur.archlinux.org/packages/skykeep) |
@@ -111,8 +113,6 @@ the workflow moves it to its place.
 | `waypointer` | 0 | [Felitendo/waypointer](https://github.com/Felitendo/waypointer): a tiny hand on a stick that points at things on your screen, the Linux version of TinyHand (Rust, Wayland) | *built from source* | [waypointer](https://aur.archlinux.org/packages/waypointer) |
 | `wiiudownloader-bin` | 0 | [Xpl0itU/WiiUDownloader](https://github.com/Xpl0itU/WiiUDownloader) — Wii U title downloader (Go + GTK4) | AppImage | [wiiudownloader-bin](https://aur.archlinux.org/packages/wiiudownloader-bin) |
 | `moondeckbuddy-bin` |  | [MoonDeckTeam/moondeck-buddy](https://github.com/MoonDeckTeam/moondeck-buddy) — prebuilt release of `moondeckbuddy` | AppImage | *not published yet* |
-| `savesync-desktop` |  | [savesync-app/savesync-desktop](https://github.com/savesync-app/savesync-desktop): the SaveSync app for PCs and handhelds, cloud saves with a history on your own server, and the Decky plugin for Game Mode (Rust, Rune) | *built from source* | *not published yet* |
-| `savesync-desktop-bin` |  | [savesync-app/savesync-desktop](https://github.com/savesync-app/savesync-desktop): prebuilt release of `savesync-desktop` | tarball | *not published yet* |
 
 ## Setup (one-time)
 
