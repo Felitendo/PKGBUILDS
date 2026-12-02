@@ -9,7 +9,9 @@
 
 UPSTREAM_REPO="savesync-app/savesync-desktop"
 
-BUILD_DEPS=(rust)
+# Installed in CI before the makepkg test build, which skips the dependency check:
+# the build links against libxkbcommon.
+BUILD_DEPS=(rust libxkbcommon)
 
 latest_tag() {
   gh api "repos/$UPSTREAM_REPO/releases?per_page=30" \
