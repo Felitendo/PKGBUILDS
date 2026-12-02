@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=savesync-desktop
-pkgver=0.0.0
+pkgver=0.1.0
 pkgrel=1
 pkgdesc="Cloud saves for Steam, Switch emulators, recomps and repacks, with a history on your own SaveSync server"
 arch=('x86_64')
@@ -20,7 +20,7 @@ optdepends=('polkit: install the SaveSync plugin for Decky Loader from the app')
 # LTO flags break the link of the C code in ring and zstd.
 options=('!debug' '!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('a13a0591baa168b5d1c01cab7ccc5308042b0f785e7c0fe872b378f688d5e149')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
