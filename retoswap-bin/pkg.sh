@@ -2,13 +2,14 @@
 # Repackage upstream's .debs for x86_64 and aarch64, including their JRE.
 # The AUR source package is called retoswap, so this one follows that name.
 #
-# Tags end in "-reto" and older ones lack the "v", so refresh_checksums()
-# resolves the tag and syncs _tag in the PKGBUILD.
+# Tags end in "-reto" or "-reto-release" and older ones lack the "v", so
+# refresh_checksums() resolves the tag and syncs _tag in the PKGBUILD.
 
 UPSTREAM_REPO="retoaccess1/haveno-reto"
 
 latest_version() {
-  gh api "repos/$UPSTREAM_REPO/releases/latest" --jq '.tag_name' | sed -E 's/^v//; s/-reto$//'
+  gh api "repos/$UPSTREAM_REPO/releases/latest" --jq '.tag_name' \
+    | sed -E 's/^v//; s/-reto(-release)?$//'
 }
 
 # refresh_checksums <version> <pkgbuild-path>
@@ -16,7 +17,7 @@ refresh_checksums() {
   local ver="$1" pkgbuild="$2"
   local tag base sha_x64 sha_arm64
 
-  for tag in "v$ver-reto" "$ver-reto"; do
+  for tag in "v$ver-reto" "$ver-reto" "v$ver-reto-release" "$ver-reto-release"; do
     gh api "repos/$UPSTREAM_REPO/releases/tags/$tag" --jq '.id' >/dev/null 2>&1 && break
     tag=""
   done
