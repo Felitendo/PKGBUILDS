@@ -1,6 +1,6 @@
 pkgbase = vilauncher-bin
 	pkgdesc = Community launcher that installs, updates and starts VIctory-based game projects, with your own game files (upstream binary)
-	pkgver = 2.1.1
+	pkgver = 2.2.0
 	pkgrel = 1
 	url = https://github.com/dazacode/vilauncher
 	arch = x86_64
@@ -19,10 +19,10 @@ pkgbase = vilauncher-bin
 	optdepends = cargo: build projects
 	provides = vilauncher
 	conflicts = vilauncher
-	noextract = vilauncher-bin-2.1.1.deb
+	noextract = vilauncher-bin-2.2.0.deb
 	options = !strip
 	options = !debug
-	source = vilauncher-bin-2.1.1.deb::https://github.com/dazacode/vilauncher/releases/download/v2.1.1/VILauncher_2.1.1_amd64.deb
-	sha256sums = ae817a09bc16d484f0b9a8fa3e89e588867f65f4c3a510925945b591666ce8fc
+	source = vilauncher-bin-2.2.0.deb::https://github.com/dazacode/vilauncher/releases/download/v2.2.0/VILauncher_2.2.0_amd64.deb
+	sha256sums = d24f0e79d9b119508a2a70a1d1385b7705f682b1509e55c13e9f8d58c43b6904
 
 pkgname = vilauncher-bin
