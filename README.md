@@ -47,7 +47,7 @@ the workflow moves it to its place.
 
 | Package | Votes | Upstream | Upstream deliverable | AUR |
 |---|--:|---|---|---|
-| `fluxer-bin` | 25 | [fluxer.app](https://fluxer.app) — Fluxer desktop client (Electron) | tarball | [fluxer-bin](https://aur.archlinux.org/packages/fluxer-bin) |
+| `fluxer-bin` | 24 | [fluxer.app](https://fluxer.app) — Fluxer desktop client (Electron) | tarball | [fluxer-bin](https://aur.archlinux.org/packages/fluxer-bin) |
 | `fluxer-canary-bin` | 9 | [fluxer.app](https://fluxer.app): canary builds of the Fluxer desktop client, next to the stable `fluxer-bin` | tarball | [fluxer-canary-bin](https://aur.archlinux.org/packages/fluxer-canary-bin) |
 | `euro-office-bin` | 6 | [Euro-Office/DesktopEditors](https://github.com/Euro-Office/DesktopEditors): office suite for documents, spreadsheets, presentations and PDFs, the European fork of the ONLYOFFICE Desktop Editors. Upstream builds only in Docker, so there is no source package | `.deb` | [euro-office-bin](https://aur.archlinux.org/packages/euro-office-bin) |
 | `concat-bin` | 3 | [jub0t/Concat](https://github.com/jub0t/Concat) — prebuilt release of `concat` | `.deb` | [concat-bin](https://aur.archlinux.org/packages/concat-bin) |
