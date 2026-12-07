@@ -5,13 +5,22 @@
 # which the PKGBUILD installs unchanged. On Linux she only points to the
 # release page when there is an update, so nothing needs patching.
 #
+# Not every release has the Linux build (1.0.1 and 1.0.1.1 are Windows only),
+# so the newest release that has the tarball is tracked, not /releases/latest.
+#
 # The release API lists a sha256 digest per asset, so the tarball needs no
 # download here. The desktop entry, icon and licence come from the tag.
 
 UPSTREAM_REPO="lachydotmcg/capri-desktop"
 
 latest_version() {
-  gh api "repos/$UPSTREAM_REPO/releases/latest" --jq '.tag_name' | sed 's/^v//'
+  local tag
+  tag="$(gh api "repos/$UPSTREAM_REPO/releases?per_page=30" \
+    --jq '[.[] | select((.draft or .prerelease) | not)
+               | select(any(.assets[]; .name == "Capri-linux-x64.tar.gz"))]
+          | first | .tag_name // empty')" || return 1
+  [[ -n "$tag" ]] || return 75
+  echo "${tag#v}"
 }
 
 # refresh_checksums <version> <pkgbuild-path>
