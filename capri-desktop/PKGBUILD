@@ -37,6 +37,17 @@ prepare() {
   export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
   # keep NuGet's cache inside the build tree instead of ~/.nuget
   export NUGET_PACKAGES="$srcdir/nuget"
+
+  # 1.0.2's cross project leaves out app/CapriCare.cs, which Brain.cs and
+  # PointsShop.cs need. Add it, with the Settings alias the other shared files
+  # use, until upstream does.
+  if [[ -f app/CapriCare.cs ]] && ! grep -q 'app/CapriCare.cs' cross/Capri.Cross.csproj; then
+    sed -i 's|^\( *\)<Compile Include="../app/Brain.cs" .*/>$|&\n\1<Compile Include="../app/CapriCare.cs" Link="Shared/CapriCare.cs" />|' \
+      cross/Capri.Cross.csproj
+    grep -q '^using Preferences = ' app/CapriCare.cs ||
+      sed -i '1i #if CROSS\nusing Preferences = CapriDesktop.Settings;\n#endif' app/CapriCare.cs
+  fi
+
   dotnet restore cross/Capri.Cross.csproj -r linux-x64
 }
 
