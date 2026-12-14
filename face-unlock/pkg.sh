@@ -10,7 +10,7 @@ UPSTREAM_REPO="LoonixTools/face-unlock"
 
 # Installed in CI (pacman) before the makepkg test build, which skips the
 # dependency check: the makedepends plus the libraries the build links
-# against. check() runs the upstream tests and needs nothing more.
+# against.
 BUILD_DEPS=(rust scdoc pam libxkbcommon wayland)
 
 latest_version() {
