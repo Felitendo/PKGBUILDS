@@ -61,7 +61,6 @@ the workflow moves it to its place.
 | `anker-launcher-bin` | 1 | [ankergames.net/launcher](https://ankergames.net/launcher): desktop client for AnkerGames | AppImage | [anker-launcher-bin](https://aur.archlinux.org/packages/anker-launcher-bin) |
 | `bt-volume-step` | 1 | [LoonixTools/bt-volume-step](https://github.com/LoonixTools/bt-volume-step) — corrects the coarse internal volume grid of Bluetooth audio devices on PipeWire | *built from source* | [bt-volume-step](https://aur.archlinux.org/packages/bt-volume-step) |
 | `cachy-auto-update` | 1 | [LoonixTools/cachy-auto-update](https://github.com/LoonixTools/cachy-auto-update) — unattended background updates for CachyOS (pacman, AUR, Flatpak, AppImages) | *built from source* | [cachy-auto-update](https://aur.archlinux.org/packages/cachy-auto-update) |
-| `cachy-auto-update-bin` | | [LoonixTools/cachy-auto-update](https://github.com/LoonixTools/cachy-auto-update): prebuilt release of `cachy-auto-update` | tarball (built on Arch) | *not published yet* |
 | `chiaki-ng-bin` | 1 | [chiaki-ng/chiaki-ng](https://github.com/chiaki-ng/chiaki-ng) — PlayStation Remote Play client (Qt6) | AppImage | [chiaki-ng-bin](https://aur.archlinux.org/packages/chiaki-ng-bin) |
 | `concat-git` | 1 | [jub0t/Concat](https://github.com/jub0t/Concat) — `main` branch of `concat` | *built from source* | [concat-git](https://aur.archlinux.org/packages/concat-git) |
 | `face-unlock` | 1 | [LoonixTools/face-unlock](https://github.com/LoonixTools/face-unlock): Face ID for Linux, for the lock screen, sudo and admin prompts on Plasma, GNOME, Hyprland and Niri, with a photo check (Rust, Rune). Called `plasma-face-unlock` before 2.0.0 | *built from source* | [face-unlock](https://aur.archlinux.org/packages/face-unlock) |
@@ -113,6 +112,7 @@ the workflow moves it to its place.
 | `waydroid-helper-bin` | 0 | [waydroid-helper/waydroid-helper](https://github.com/waydroid-helper/waydroid-helper) — GTK4 GUI for Waydroid configuration and extensions | AppImage | [waydroid-helper-bin](https://aur.archlinux.org/packages/waydroid-helper-bin) |
 | `waypointer` | 0 | [Felitendo/waypointer](https://github.com/Felitendo/waypointer): a tiny hand on a stick that points at things on your screen, the Linux version of TinyHand (Rust, Wayland) | *built from source* | [waypointer](https://aur.archlinux.org/packages/waypointer) |
 | `wiiudownloader-bin` | 0 | [Xpl0itU/WiiUDownloader](https://github.com/Xpl0itU/WiiUDownloader) — Wii U title downloader (Go + GTK4) | AppImage | [wiiudownloader-bin](https://aur.archlinux.org/packages/wiiudownloader-bin) |
+| `cachy-auto-update-bin` |  | [LoonixTools/cachy-auto-update](https://github.com/LoonixTools/cachy-auto-update): prebuilt release of `cachy-auto-update` | tarball (built on Arch) | *not published yet* |
 | `moondeckbuddy-bin` |  | [MoonDeckTeam/moondeck-buddy](https://github.com/MoonDeckTeam/moondeck-buddy) — prebuilt release of `moondeckbuddy` | AppImage | *not published yet* |
 
 ## Setup (one-time)
