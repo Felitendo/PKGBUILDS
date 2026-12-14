@@ -112,7 +112,7 @@ the workflow moves it to its place.
 | `waydroid-helper-bin` | 0 | [waydroid-helper/waydroid-helper](https://github.com/waydroid-helper/waydroid-helper) — GTK4 GUI for Waydroid configuration and extensions | AppImage | [waydroid-helper-bin](https://aur.archlinux.org/packages/waydroid-helper-bin) |
 | `waypointer` | 0 | [Felitendo/waypointer](https://github.com/Felitendo/waypointer): a tiny hand on a stick that points at things on your screen, the Linux version of TinyHand (Rust, Wayland) | *built from source* | [waypointer](https://aur.archlinux.org/packages/waypointer) |
 | `wiiudownloader-bin` | 0 | [Xpl0itU/WiiUDownloader](https://github.com/Xpl0itU/WiiUDownloader) — Wii U title downloader (Go + GTK4) | AppImage | [wiiudownloader-bin](https://aur.archlinux.org/packages/wiiudownloader-bin) |
-| `cachy-auto-update-bin` |  | [LoonixTools/cachy-auto-update](https://github.com/LoonixTools/cachy-auto-update): prebuilt release of `cachy-auto-update` | tarball (built on Arch) | *not published yet* |
+| `cachy-auto-update-bin` |  | [LoonixTools/cachy-auto-update](https://github.com/LoonixTools/cachy-auto-update): prebuilt release of `cachy-auto-update` | tarball (built on Arch) | [cachy-auto-update-bin](https://aur.archlinux.org/packages/cachy-auto-update-bin) |
 | `moondeckbuddy-bin` |  | [MoonDeckTeam/moondeck-buddy](https://github.com/MoonDeckTeam/moondeck-buddy) — prebuilt release of `moondeckbuddy` | AppImage | *not published yet* |
 
 ## Setup (one-time)
