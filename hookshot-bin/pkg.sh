@@ -14,11 +14,30 @@ FORGE="https://git.notrexed.dev"
 UPSTREAM_REPO="Hookshot/Hookshot"
 
 latest_version() {
-  curl -sf "$FORGE/api/v1/repos/$UPSTREAM_REPO/releases?limit=50" | jq -r '[.[]
-    | select((.draft or .prerelease) | not)
-    | select(.tag_name | test("^v[0-9]"))
-    | select(any(.assets[]; .name | endswith("-x86_64.AppImage")))][0].tag_name' \
-    | sed 's/^v//'
+  local url reply status
+  url="$FORGE/api/v1/repos/$UPSTREAM_REPO/releases?limit=50"
+  reply="$(curl -sSL --connect-timeout 10 --max-time 30 -w '\n%{http_code}' "$url")" || return 1
+  status=${reply##*$'\n'}
+  case "$status" in
+    200) ;;
+    500|502|503|504|520|521|522|523|524)
+      echo "$UPSTREAM_REPO releases: HTTP $status (temporary upstream failure)" >&2
+      return 75
+      ;;
+    *)
+      echo "$UPSTREAM_REPO releases: HTTP $status" >&2
+      return 1
+      ;;
+  esac
+
+  jq -er '
+    if type != "array" then error("expected a release list") else
+      first(.[] | select((.draft or .prerelease) | not)
+        | select(.tag_name | test("^v[0-9]"))
+        | select(any(.assets[]; .name | endswith("-x86_64.AppImage")))
+        | .tag_name | ltrimstr("v"))
+      // error("no stable release with an x86_64 AppImage")
+    end' <<< "${reply%$'\n'*}"
 }
 
 # refresh_checksums <version> <pkgbuild-path>
