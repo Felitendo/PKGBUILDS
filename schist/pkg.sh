@@ -11,7 +11,7 @@ UPSTREAM_REPO="Infrawrench/schist"
 
 # Installed in CI (pacman) before the makepkg test build: the makedepends plus
 # the libraries the build links against.
-BUILD_DEPS=(rust clang mold fontconfig freetype2 libxcb libxkbcommon
+BUILD_DEPS=(rust clang mold fontconfig freetype2 libgphoto2 libxcb libxkbcommon
             libxkbcommon-x11 vulkan-icd-loader wayland)
 
 latest_version() {

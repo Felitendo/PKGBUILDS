@@ -13,12 +13,13 @@ license=('MIT')
 # Upstream's own list (packaging/linux/aur/schist), checked by pkg.sh on every
 # new version. fontconfig, wayland and the Vulkan loader are dlopen'd.
 # vulkan-driver: the loader alone draws nothing.
-depends=('fontconfig' 'freetype2' 'hicolor-icon-theme' 'libxcb' 'libxkbcommon'
-         'libxkbcommon-x11' 'vulkan-driver' 'vulkan-icd-loader' 'wayland')
+depends=('fontconfig' 'freetype2' 'hicolor-icon-theme' 'libgphoto2' 'libxcb'
+         'libxkbcommon' 'libxkbcommon-x11' 'vulkan-driver' 'vulkan-icd-loader'
+         'wayland')
 # dlopen'd, the app starts without it
 optdepends=('libheif>=1.23.4: HEIC import')
 # clang + mold: upstream's .cargo/config.toml links with them on x86_64
-makedepends=('cargo' 'clang' 'mold')
+makedepends=('cargo' 'clang' 'libgphoto2' 'mold')
 # !lto: makepkg's -flto=auto turns ring's C objects into GCC bitcode that the
 # clang link cannot read
 options=('!lto')

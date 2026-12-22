@@ -16,8 +16,9 @@ license=('MIT')
 # The same list as the source package, checked by pkg.sh against upstream's
 # PKGBUILD. Upstream's own schist-bin makes vulkan-driver optional only to
 # keep its build container from pulling in nvidia-utils.
-depends=('fontconfig' 'freetype2' 'hicolor-icon-theme' 'libxcb' 'libxkbcommon'
-         'libxkbcommon-x11' 'vulkan-driver' 'vulkan-icd-loader' 'wayland')
+depends=('fontconfig' 'freetype2' 'hicolor-icon-theme' 'libgphoto2' 'libxcb'
+         'libxkbcommon' 'libxkbcommon-x11' 'vulkan-driver' 'vulkan-icd-loader'
+         'wayland')
 optdepends=('libheif>=1.23.4: HEIC import')
 provides=("schist=${pkgver}")
 conflicts=('schist')
