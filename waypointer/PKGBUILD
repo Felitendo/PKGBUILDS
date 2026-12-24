@@ -18,16 +18,18 @@ optdepends=('kwin: shortcuts, Alt and Shift, and panels that stay usable on KDE 
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
 sha256sums=('278cdfb56fa5bf718aa6cc7aac81df519e22544fa674e380f74ca70943b52328')
+# GitHub names the folder after the repo, which is spelled Waypointer
+_srcname="Waypointer-${pkgver}"
 
 prepare() {
-  cd "$pkgname-$pkgver"
+  cd "$_srcname"
 
   export RUSTUP_TOOLCHAIN=stable
   cargo fetch --locked --target "$(rustc -vV | sed -n 's/^host: //p')"
 }
 
 build() {
-  cd "$pkgname-$pkgver"
+  cd "$_srcname"
 
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
@@ -35,7 +37,7 @@ build() {
 }
 
 package() {
-  cd "$pkgname-$pkgver"
+  cd "$_srcname"
 
   # Upstream's Makefile: the binary, the hands and sounds, the icons, the
   # desktop file, the README and the license.
