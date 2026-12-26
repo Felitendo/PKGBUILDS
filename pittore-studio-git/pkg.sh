@@ -1,5 +1,5 @@
 # pittore-studio-git - Pittore Studio
-# (https://github.com/Event-Horizon-desktop-environment/pittore-studio) built
+# (https://github.com/ryzendew/pittore-studio) built
 # from the main branch. Same build as pittore-studio, see that package for the
 # meson flags and why cuda is in makedepends.
 #

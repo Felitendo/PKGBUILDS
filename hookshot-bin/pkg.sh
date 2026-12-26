@@ -1,4 +1,4 @@
-# hookshot-bin - Hookshot (https://git.notrexed.dev/Hookshot/Hookshot), a
+# hookshot-bin - Hookshot (https://github.com/ItsNotRexed/Hookshot), a
 # static recompilation of Ocarina of Time (Switch 2). Its builder compiles the
 # game on the user's PC from their own copy; nothing of the game is packaged.
 #
@@ -6,15 +6,16 @@
 # installs into /opt - so there is no build step here, only pkgver and the
 # checksum are refreshed on a new version.
 #
-# Upstream moved from GitHub to its own Forgejo. It also has releases that
-# are not versions (rc, ...), so latest_version only takes v-tags that carry
-# the AppImage.
+# Upstream's own Forgejo (git.notrexed.dev) went offline in November 2026. The
+# developer has the same releases on GitHub: the v3.0.2 AppImage there has the
+# checksum of the one from the Forgejo. There are also releases that are not
+# versions (rc, linux-parts, ...), so latest_version only takes v-tags that
+# carry the AppImage.
 
-FORGE="https://git.notrexed.dev"
-UPSTREAM_REPO="Hookshot/Hookshot"
+UPSTREAM_REPO="ItsNotRexed/Hookshot"
 
 latest_version() {
-  curl -sf "$FORGE/api/v1/repos/$UPSTREAM_REPO/releases?limit=50" | jq -r '[.[]
+  gh api "repos/$UPSTREAM_REPO/releases?per_page=50" --jq '[.[]
     | select((.draft or .prerelease) | not)
     | select(.tag_name | test("^v[0-9]"))
     | select(any(.assets[]; .name | endswith("-x86_64.AppImage")))][0].tag_name' \
@@ -25,7 +26,14 @@ latest_version() {
 refresh_checksums() {
   local ver="$1" pkgbuild="$2"
   local sha
-  sha="$(curl -sfL "$FORGE/$UPSTREAM_REPO/releases/download/v$ver/Hookshot-v$ver-x86_64.AppImage" \
-    | sha256sum | cut -d' ' -f1)"
+
+  sha="$(gh api "repos/$UPSTREAM_REPO/releases/tags/v$ver" \
+    --jq ".assets[] | select(.name == \"Hookshot-v$ver-x86_64.AppImage\") | .digest // empty" \
+    | sed 's/^sha256://')"
+  if [[ ! "$sha" =~ ^[0-9a-f]{64}$ ]]; then
+    echo "v$ver has no Hookshot-v$ver-x86_64.AppImage with a sha256 digest" >&2
+    return 1
+  fi
+
   sed -i "s|^sha256sums=.*|sha256sums=('$sha')|" "$pkgbuild"
 }
