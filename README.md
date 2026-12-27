@@ -50,6 +50,7 @@ the workflow moves it to its place.
 | `fluxer-bin` | 24 | [fluxer.app](https://fluxer.app) — Fluxer desktop client (Electron) | tarball | [fluxer-bin](https://aur.archlinux.org/packages/fluxer-bin) |
 | `fluxer-canary-bin` | 9 | [fluxer.app](https://fluxer.app): canary builds of the Fluxer desktop client, next to the stable `fluxer-bin` | tarball | [fluxer-canary-bin](https://aur.archlinux.org/packages/fluxer-canary-bin) |
 | `euro-office-bin` | 8 | [Euro-Office/DesktopEditors](https://github.com/Euro-Office/DesktopEditors): office suite for documents, spreadsheets, presentations and PDFs, the European fork of the ONLYOFFICE Desktop Editors. Upstream builds only in Docker, so there is no source package | `.deb` | [euro-office-bin](https://aur.archlinux.org/packages/euro-office-bin) |
+| `auto-mcs-bin` | 4 | [macarooni-man/auto-mcs](https://github.com/macarooni-man/auto-mcs): Minecraft server manager that installs, updates and backs up your servers (Python, Kivy) | zip (single binary) | [auto-mcs-bin](https://aur.archlinux.org/packages/auto-mcs-bin) |
 | `concat-bin` | 4 | [jub0t/Concat](https://github.com/jub0t/Concat) — prebuilt release of `concat` | `.deb` | [concat-bin](https://aur.archlinux.org/packages/concat-bin) |
 | `recomplauncher-bin` | 4 | [elripalda/RecompLauncher](https://github.com/elripalda/RecompLauncher): launcher that finds, installs, updates and starts recompiled and decompiled PC games (Rust, Tauri). Co-maintained here, the AUR maintainer is gameslayer | `.deb` | [recomplauncher-bin](https://aur.archlinux.org/packages/recomplauncher-bin) |
 | `faugus-launcher-bin` | 3 | [Faugus/faugus-launcher](https://github.com/Faugus/faugus-launcher) — launcher for Windows games via UMU-Launcher | `.deb` (`all`) | [faugus-launcher-bin](https://aur.archlinux.org/packages/faugus-launcher-bin) |
@@ -114,7 +115,6 @@ the workflow moves it to its place.
 | `waydroid-helper-bin` | 0 | [waydroid-helper/waydroid-helper](https://github.com/waydroid-helper/waydroid-helper) — GTK4 GUI for Waydroid configuration and extensions | AppImage | [waydroid-helper-bin](https://aur.archlinux.org/packages/waydroid-helper-bin) |
 | `waypointer` | 0 | [Felitendo/waypointer](https://github.com/Felitendo/waypointer): a tiny hand on a stick that points at things on your screen, the Linux version of TinyHand (Rust, Wayland) | *built from source* | [waypointer](https://aur.archlinux.org/packages/waypointer) |
 | `wiiudownloader-bin` | 0 | [Xpl0itU/WiiUDownloader](https://github.com/Xpl0itU/WiiUDownloader) — Wii U title downloader (Go + GTK4) | AppImage | [wiiudownloader-bin](https://aur.archlinux.org/packages/wiiudownloader-bin) |
-| `auto-mcs-bin` |  | [macarooni-man/auto-mcs](https://github.com/macarooni-man/auto-mcs): Minecraft server manager that installs, updates and backs up your servers (Python, Kivy) | zip (single binary) | [auto-mcs-bin](https://aur.archlinux.org/packages/auto-mcs-bin) |
 | `moondeckbuddy-bin` |  | [MoonDeckTeam/moondeck-buddy](https://github.com/MoonDeckTeam/moondeck-buddy) — prebuilt release of `moondeckbuddy` | AppImage | *not published yet* |
 
 ## Setup (one-time)
