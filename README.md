@@ -116,6 +116,7 @@ the workflow moves it to its place.
 | `waypointer` | 0 | [Felitendo/waypointer](https://github.com/Felitendo/waypointer): a tiny hand on a stick that points at things on your screen, the Linux version of TinyHand (Rust, Wayland) | *built from source* | [waypointer](https://aur.archlinux.org/packages/waypointer) |
 | `wiiudownloader-bin` | 0 | [Xpl0itU/WiiUDownloader](https://github.com/Xpl0itU/WiiUDownloader) — Wii U title downloader (Go + GTK4) | AppImage | [wiiudownloader-bin](https://aur.archlinux.org/packages/wiiudownloader-bin) |
 | `moondeckbuddy-bin` |  | [MoonDeckTeam/moondeck-buddy](https://github.com/MoonDeckTeam/moondeck-buddy) — prebuilt release of `moondeckbuddy` | AppImage | *not published yet* |
+| `rubylight-bin` |  | [RamazanKara/Rubylight](https://github.com/RamazanKara/Rubylight): game streaming host for Nightjar, Moonlight and browsers, an alternative to Sunshine (Rust). Installs the same package as upstream's install script, updates come from the AUR and not from the console | `.pkg.tar.zst` | [rubylight-bin](https://aur.archlinux.org/packages/rubylight-bin) |
 
 ## Setup (one-time)
 
