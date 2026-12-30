@@ -53,8 +53,10 @@ refresh_checksums() {
   fi
   sha_post="$(sha256sum "$tmp/postinstall" | cut -d' ' -f1)"
 
+  # Arch split gcc-libs, and the binaries need these two parts of it
   glibc="$(sed -n 's/^depend = glibc>=//p' "$tmp/.PKGINFO")"
-  if [[ -z "$glibc" || "$(sed -n 's/^depend = //p' "$tmp/.PKGINFO" | sed 's/[<>=].*//' \
+  if [[ -z "$glibc" || "$(sed -n 's/^depend = //p' "$tmp/.PKGINFO" \
+          | sed 's/[<>=].*//; s/^gcc-libs$/libgcc\nlibstdc++/' \
           | sort)" != "$(pkgbuild_array depends < "$pkgbuild")" ]]; then
     echo "the depends of $name changed, update the PKGBUILD:" >&2
     sed -n 's/^depend = //p' "$tmp/.PKGINFO" >&2

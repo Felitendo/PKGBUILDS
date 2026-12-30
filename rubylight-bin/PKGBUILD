@@ -4,13 +4,13 @@
 
 pkgname=rubylight-bin
 pkgver=8.2.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Game streaming host for Nightjar, Moonlight and web browsers (upstream binary)"
 arch=('x86_64')
 url="https://github.com/RamazanKara/Rubylight"
 license=('GPL-3.0-only')
 # The same list as upstream's package, checked by pkg.sh.
-depends=('gcc-libs' 'glibc>=2.39' 'libcap' 'libdrm' 'libpipewire' 'libva'
+depends=('glibc>=2.39' 'libcap' 'libdrm' 'libgcc' 'libpipewire' 'libstdc++' 'libva'
          'libxkbcommon' 'mesa' 'opus' 'pipewire-audio'
          'pipewire-session-manager' 'polkit' 'sqlite' 'systemd'
          'vulkan-icd-loader' 'wayland' 'xdg-utils')

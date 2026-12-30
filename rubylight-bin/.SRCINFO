@@ -1,16 +1,17 @@
 pkgbase = rubylight-bin
 	pkgdesc = Game streaming host for Nightjar, Moonlight and web browsers (upstream binary)
 	pkgver = 8.2.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/RamazanKara/Rubylight
 	install = rubylight-bin.install
 	arch = x86_64
 	license = GPL-3.0-only
-	depends = gcc-libs
 	depends = glibc>=2.39
 	depends = libcap
 	depends = libdrm
+	depends = libgcc
 	depends = libpipewire
+	depends = libstdc++
 	depends = libva
 	depends = libxkbcommon
 	depends = mesa
