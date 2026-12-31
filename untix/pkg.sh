@@ -4,11 +4,13 @@
 # Upstream publishes no binary release assets, so this is a source package:
 # the PKGBUILD builds the meson project from the release tarball.
 #
-# Codeberg blocks whole IP ranges at times (HTTP 403 or 429), and CI runners
-# can be among them. While that lasts, latest_version() returns 75: the version
-# stays as it is and the run only warns.
+# Codeberg refuses generic user agents such as curl's own (HTTP 403, "use
+# non-generic UA and include contact details"), so every request sends UA.
+# It also blocks whole IP ranges at times (HTTP 429). While that lasts,
+# latest_version() returns 75: the version stays and the run only warns.
 
 UPSTREAM_REPO="ostfriese4/untix"
+UA="Felitendo-PKGBUILDS/1.0 (+https://github.com/Felitendo/PKGBUILDS)"
 
 # Installed in CI (pacman) before the makepkg test build.
 BUILD_DEPS=(meson ninja glib2 glib2-devel gtk4 libadwaita python
@@ -16,7 +18,7 @@ BUILD_DEPS=(meson ninja glib2 glib2-devel gtk4 libadwaita python
 
 latest_version() {
   local out status body
-  out="$(curl -sS -w '\n%{http_code}' \
+  out="$(curl -sS -A "$UA" -w '\n%{http_code}' \
     "https://codeberg.org/api/v1/repos/$UPSTREAM_REPO/releases/latest")" || return 1
   status="${out##*$'\n'}"
   body="${out%$'\n'*}"
@@ -26,12 +28,8 @@ latest_version() {
   fi
   # the answer as one short line of text, for the log
   body="$(sed 's/<[^>]*>/ /g' <<< "$body" | tr -s '[:space:]' ' ' | cut -c1-300)"
-  body="${body# }"
-  if [[ "$status" == 403 || "$status" == 429 ]] && grep -qi blocked <<< "$body"; then
-    echo "codeberg.org blocks this runner right now (HTTP $status): $body" >&2
-    return 75
-  fi
-  echo "codeberg.org answered HTTP $status: $body" >&2
+  echo "codeberg.org answered HTTP $status: ${body# }" >&2
+  [[ "$status" == 429 ]] && return 75
   return 1
 }
 
@@ -39,7 +37,7 @@ latest_version() {
 refresh_checksums() {
   local ver="$1" pkgbuild="$2"
   local sha
-  sha="$(curl -sfL "https://codeberg.org/$UPSTREAM_REPO/archive/v$ver.tar.gz" \
+  sha="$(curl -sfL -A "$UA" "https://codeberg.org/$UPSTREAM_REPO/archive/v$ver.tar.gz" \
     | sha256sum | cut -d' ' -f1)"
   sed -i "s|^sha256sums=.*|sha256sums=('$sha')|" "$pkgbuild"
 }
