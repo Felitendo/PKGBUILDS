@@ -4,13 +4,24 @@
 # Upstream publishes a linuxdeploy AppImage per release, which the PKGBUILD
 # unpacks and installs into /opt - so there is no build step here, only pkgver
 # and the checksums are refreshed on a new version.
+#
+# Since late December 2026 the whole site is behind a Cloudflare browser check,
+# which curl cannot pass. While that lasts, latest_version() returns 75: the
+# version stays as it is and the run only warns.
 
 UPDATE_URL="https://ankergames.net/api/v1/client/update?version=0.0.0&platform=linux&arch=x86_64&channel=stable"
 DOWNLOAD_BASE="https://ankergames.net/api/v1/launcher-files"
 
 latest_version() {
   local json ver url
-  json="$(curl -fsSL "$UPDATE_URL")" || return 1
+  # With -f a refused request has no body, so only the header is left in json.
+  if ! json="$(curl -fsSL -w '%header{cf-mitigated}' "$UPDATE_URL")"; then
+    if [[ "$json" == challenge ]]; then
+      echo "ankergames.net only lets browsers in right now (Cloudflare check)" >&2
+      return 75
+    fi
+    return 1
+  fi
   ver="$(jq -r '.version // empty' <<< "$json")"
   url="$(jq -r '.url // empty' <<< "$json")"
 
