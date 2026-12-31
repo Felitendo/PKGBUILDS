@@ -4,9 +4,9 @@
 # Upstream publishes no binary release assets, so this is a source package:
 # the PKGBUILD builds the meson project from the release tarball.
 #
-# Codeberg blocks whole IP ranges with HTTP 429 at times, and CI runners can be
-# among them. While that lasts, latest_version() returns 75: the version stays
-# as it is and the run only warns.
+# Codeberg blocks whole IP ranges at times (HTTP 403 or 429), and CI runners
+# can be among them. While that lasts, latest_version() returns 75: the version
+# stays as it is and the run only warns.
 
 UPSTREAM_REPO="ostfriese4/untix"
 
@@ -15,19 +15,24 @@ BUILD_DEPS=(meson ninja glib2 glib2-devel gtk4 libadwaita python
             python-gobject gettext)
 
 latest_version() {
-  local out status
+  local out status body
   out="$(curl -sS -w '\n%{http_code}' \
     "https://codeberg.org/api/v1/repos/$UPSTREAM_REPO/releases/latest")" || return 1
   status="${out##*$'\n'}"
-  if [[ "$status" == 429 ]]; then
-    echo "codeberg.org blocks this runner right now (HTTP 429)" >&2
+  body="${out%$'\n'*}"
+  if [[ "$status" == 200 ]]; then
+    jq -r '.tag_name' <<< "$body" | sed 's/^v//'
+    return
+  fi
+  # the answer as one short line of text, for the log
+  body="$(sed 's/<[^>]*>/ /g' <<< "$body" | tr -s '[:space:]' ' ' | cut -c1-300)"
+  body="${body# }"
+  if [[ "$status" == 403 || "$status" == 429 ]] && grep -qi blocked <<< "$body"; then
+    echo "codeberg.org blocks this runner right now (HTTP $status): $body" >&2
     return 75
   fi
-  if [[ "$status" != 200 ]]; then
-    echo "codeberg.org answered HTTP $status" >&2
-    return 1
-  fi
-  jq -r '.tag_name' <<< "${out%$'\n'*}" | sed 's/^v//'
+  echo "codeberg.org answered HTTP $status: $body" >&2
+  return 1
 }
 
 # refresh_checksums <version> <pkgbuild-path>
