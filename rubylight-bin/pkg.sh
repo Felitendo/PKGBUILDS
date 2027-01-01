@@ -6,6 +6,8 @@
 # of the script is covered like this:
 #   - post-install script (modules, udev, setcap): taken from the tag, run by
 #     the .install file
+#   - pre-install script (group for controllers) and post-remove script: copied
+#     into the .install file, as pacman runs them without the package's files
 #   - autostart, first start, opening the console and restart of a running
 #     host: the .install file, for the user who called pacman
 #
@@ -33,6 +35,7 @@ pkgbuild_array() {
 refresh_checksums() {
   local ver="$1" pkgbuild="$2"
   local name="rubylight-$ver-linux-x86_64.pkg.tar.zst"
+  local install="${pkgbuild%/*}/rubylight-bin.install"
   local tmp sha sha_post glibc fn rc=0
 
   sha="$(gh api "repos/$UPSTREAM_REPO/releases/tags/v$ver" \
@@ -63,12 +66,19 @@ refresh_checksums() {
     rc=1
   fi
 
-  # both functions of the package hold postinstall.sh and nothing else exists
-  if [[ "$(grep -Po '^function \K\w+' "$tmp/.INSTALL" | sort | xargs)" != "post_install post_upgrade" ]]; then
+  # post_install and post_upgrade hold postinstall.sh, pre_install and
+  # pre_upgrade our copy of preinstall.sh, post_remove our copy of
+  # postremove.sh, and nothing else exists
+  if [[ "$(grep -Po '^function \K\w+' "$tmp/.INSTALL" | sort | xargs)" != \
+        "post_install post_remove post_upgrade pre_install pre_upgrade" ]]; then
     rc=2
   fi
-  for fn in post_install post_upgrade; do
-    diff -qB <(sed -n "/^function $fn() {\$/,/^}\$/{//!p}" "$tmp/.INSTALL") "$tmp/postinstall" >/dev/null || rc=2
+  sed -n '/^_upstream_preinstall() ($/,/^)$/{//!p}' "$install" > "$tmp/preinstall"
+  sed -n '/^_upstream_postremove() ($/,/^)$/{//!p}' "$install" > "$tmp/postremove"
+  for fn in post_install:postinstall post_upgrade:postinstall pre_install:preinstall \
+            pre_upgrade:preinstall post_remove:postremove; do
+    diff -qB <(sed -n "/^function ${fn%:*}() {\$/,/^}\$/{//!p}" "$tmp/.INSTALL") \
+      "$tmp/${fn#*:}" >/dev/null || rc=2
   done
   if [[ "$rc" -eq 2 ]]; then
     echo "the install scripts of $name changed, update rubylight-bin.install" >&2
